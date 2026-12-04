@@ -714,7 +714,7 @@ body{background:#000 radial-gradient(ellipse 120% 60% at 50% 0%,#2b2b2b,transpar
 #dp-intro::before{top:0}#dp-intro::after{bottom:0}
 .intro-box{text-align:center;color:#fff}
 .intro-star{font-size:clamp(36px,7vw,72px);animation:intro-in 1s ease both}
-.intro-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,16vw,200px);line-height:1;letter-spacing:.08em;animation:intro-in 1s ease .5s both}
+.intro-name{font-size-adjust:0.48;font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,16vw,200px);line-height:1;letter-spacing:.08em;animation:intro-in 1s ease .5s both}
 .intro-sub{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,4vw,44px);letter-spacing:.5em;color:#bdbdbd;margin-top:8px;animation:intro-in 1s ease 1.3s both}
 @keyframes intro-in{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 
@@ -728,7 +728,17 @@ body{background:#000 radial-gradient(ellipse 120% 60% at 50% 0%,#2b2b2b,transpar
 @keyframes couple-appear{from{opacity:0}to{opacity:.95}}
 .intro-star{color:var(--dp-gold)}
 @media(max-width:768px){.dp-hero-couple{width:100%}.dp-hero-couple img{opacity:.45}@keyframes couple-appear{from{opacity:0}to{opacity:.45}}}
-</style>
+
+        /* Ajuste responsivo da capa */
+        .dp-hero-content { max-width: min(680px, calc(100vw - 72px)); }
+        .dp-hero-title { font-size: clamp(42px, 6.2vw, 78px); max-width: 100%; overflow-wrap: normal; }
+        .intro-name { font-size: clamp(44px, 12vw, 140px); letter-spacing: .04em; white-space: nowrap; }
+        @media (max-width: 768px) {
+            .dp-hero-content { max-width: calc(100vw - 36px); }
+            .dp-hero-title { font-size: clamp(38px, 11vw, 64px); }
+            .intro-name { font-size: clamp(38px, 14vw, 92px); white-space: normal; }
+        }
+    </style>
 </head>
 <body>
     <div class="magic-stars"></div>
@@ -737,7 +747,7 @@ body{background:#000 radial-gradient(ellipse 120% 60% at 50% 0%,#2b2b2b,transpar
     <div id="dp-intro">
         <div class="intro-box">
             <div class="intro-star">★</div>
-            <div class="intro-name">LARISSA</div>
+            <div class="intro-name">LARI ZUCHINI</div>
             <div class="intro-sub">NÃO FOI TEMPO PERDIDO — SOMOS TÃO JOVENS</div>
         </div>
         <button id="intro-skip">PULAR ▶▶</button>
@@ -869,7 +879,7 @@ body{background:#000 radial-gradient(ellipse 120% 60% at 50% 0%,#2b2b2b,transpar
             <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
         </button>
         <div class="dp-music-info">
-            <div class="dp-music-title"><span id="note-anim" style="display:none;">♪</span> Tempo Perdido — Legião Urbana ★</div>
+            <div class="dp-music-title"><span id="note-anim" style="display:none;">♪</span> Tempo Perdido — Legião Urbana · Refrão ★</div>
             <div class="dp-progress" onclick="seekMusic(event,this)">
                 <div class="dp-progress-bar" id="progress-bar"></div>
             </div>
@@ -883,7 +893,7 @@ body{background:#000 radial-gradient(ellipse 120% 60% at 50% 0%,#2b2b2b,transpar
     </div>
 
     <audio id="bg-music" loop>
-        <source src="TempoPerdido.wav" type="audio/wav">
+        <source src="TempoPerdido.mp3" type="audio/wav">
     </audio>
     <script>
         // Navbar scroll effect
